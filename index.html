@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physique BA1 — Guide de Révision 80/20</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --surface: #1e1e2e;
+  --surface2: #252535;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --text3: #5a5a72;
+  --red: #ff4757;
+  --red-bg: rgba(255,71,87,0.1);
+  --red-border: rgba(255,71,87,0.25);
+  --amber: #ffa502;
+  --amber-bg: rgba(255,165,2,0.1);
+  --amber-border: rgba(255,165,2,0.25);
+  --green: #2ed573;
+  --green-bg: rgba(46,213,115,0.08);
+  --green-border: rgba(46,213,115,0.2);
+  --blue: #5352ed;
+  --blue-light: #7c8bff;
+  --blue-bg: rgba(83,82,237,0.12);
+  --blue-border: rgba(124,139,255,0.3);
+  --accent: #7c8bff;
+  --accent2: #a78bfa;
+  --r: 10px;
+  --r-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.nav-brand span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  padding: 5px 12px;
+  border-radius: var(--r);
+  transition: all .2s;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface); }
+.exam-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* HERO */
+.hero {
+  padding: 120px 2rem 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid var(--blue-border);
+  background: var(--blue-bg);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+  letter-spacing: .5px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 .hl {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text2);
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.hstat {
+  text-align: center;
+}
+.hstat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.hstat-label {
+  font-size: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+
+/* COUNTDOWN */
+.countdown-bar {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.citem {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.citem-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.citem-dot.red { background: var(--red); box-shadow: 0 0 8px var(--red); }
+.citem-dot.blue { background: var(--blue-light); box-shadow: 0 0 8px var(--blue-light); }
+.citem-text { font-size: 13px; color: var(--text2); }
+.citem-text strong { color: var(--text); font-size: 14px; }
+
+/* SECTIONS */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0 2rem;
+}
+
+/* PRIORITY CARDS */
+.priority-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+.pcard {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color .2s;
+}
+.pcard:hover { border-color: var(--border2); }
+.pcard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+.pcard-header-left { display: flex; align-items: center; gap: 1rem; }
+.pcard-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.pcard-title { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; }
+.pcard-subtitle { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.pcard-right { display: flex; align-items: center; gap: .75rem; }
+.pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: .3px;
+}
+.pill-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.pill-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.pill-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.pill-blue { background: var(--blue-bg); color: var(--blue-light); border: 1px solid var(--blue-border); }
+.pill-gray { background: rgba(255,255,255,0.05); color: var(--text3); border: 1px solid var(--border); }
+.chevron {
+  font-size: 12px;
+  color: var(--text3);
+  transition: transform .2s;
+  display: inline-block;
+}
+.pcard.open .chevron { transform: rotate(180deg); }
+.pcard-body {
+  display: none;
+  padding: 0 1.5rem 1.5rem;
+}
+.pcard.open .pcard-body { display: block; }
+.pcard-body p { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 1rem; }
+.topic-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.topic-list li {
+  font-size: 13px;
+  color: var(--text2);
+  padding: .5rem .75rem;
+  background: var(--surface);
+  border-radius: var(--r);
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+}
+.topic-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.highlight-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: .75rem 1rem;
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+.highlight-box.amber { border-left-color: var(--amber); }
+.highlight-box.green { border-left-color: var(--green); }
+
+/* CARD red/amber */
+.pcard.red .pcard-header { background: rgba(255,71,87,0.05); }
+.pcard.red .pcard-icon { background: var(--red-bg); }
+.pcard.amber .pcard-header { background: rgba(255,165,2,0.04); }
+.pcard.amber .pcard-icon { background: var(--amber-bg); }
+.pcard.gray .pcard-header { background: rgba(255,255,255,0.02); }
+.pcard.gray .pcard-icon { background: rgba(255,255,255,0.05); }
+
+/* PLAN */
+.plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 700px) { .plan-grid { grid-template-columns: 1fr; } }
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1rem 1.25rem;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.day-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.day-card.exam-day {
+  border-color: rgba(255,71,87,0.4);
+  background: rgba(255,71,87,0.06);
+}
+.day-card.algo-day {
+  border-color: var(--blue-border);
+  background: var(--blue-bg);
+}
+.day-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .5rem;
+}
+.day-date {
+  font-family: 'Syne', sans-serif;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.day-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.day-title {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: .35rem;
+}
+.day-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.55;
+}
+.day-card.p1 { border-left: 3px solid var(--red); }
+.day-card.p2 { border-left: 3px solid var(--amber); }
+.day-card.p3 { border-left: 3px solid var(--green); }
+
+/* FORMULAS */
+.formula-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.ftab {
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: var(--r);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+}
+.ftab:hover { border-color: var(--border2); color: var(--text); }
+.ftab.active {
+  background: var(--blue-bg);
+  border-color: var(--blue-border);
+  color: var(--blue-light);
+}
+.formula-panel { display: none; }
+.formula-panel.active { display: block; }
+.formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.formula-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+}
+.formula-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  margin-bottom: 1rem;
+}
+.formula-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.formula-item:last-child { border-bottom: none; }
+.formula-name { font-size: 12px; color: var(--text3); }
+.formula-eq {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  line-height: 1.5;
+}
+.formula-note { font-size: 11px; color: var(--text3); font-style: italic; margin-top: 2px; }
+
+/* EXAM STRUCTURE */
+.exam-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 640px) { .exam-grid { grid-template-columns: 1fr; } }
+.exam-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+}
+.exam-card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.exam-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.exam-row:last-child { border-bottom: none; }
+.exam-row-label { color: var(--text2); }
+.exam-row-value { color: var(--text); font-weight: 500; font-family: 'DM Mono', monospace; font-size: 12px; }
+
+/* RECURRING QS */
+.rq-list { display: flex; flex-direction: column; gap: .75rem; }
+.rq-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: .75rem 1rem;
+}
+.rq-pct {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--red);
+  min-width: 40px;
+}
+.rq-text { font-size: 13px; color: var(--text2); flex: 1; }
+.rq-bar-wrap {
+  width: 80px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.rq-bar { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+/* TIPS */
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.tip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+}
+.tip-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--accent);
+  opacity: .4;
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+.tip-title { font-weight: 500; font-size: .9rem; margin-bottom: .4rem; }
+.tip-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .5s ease both; }
+
+/* IGNORE BOX */
+.ignore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; }
+.ignore-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: .75rem 1rem;
+  font-size: 13px;
+}
+.ignore-chap {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: .25rem;
+}
+.ignore-desc { color: var(--text2); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Physique <span>BA1</span> · Informatique</div>
+  <ul class="nav-links">
+    <li><a href="#priorites">Priorités</a></li>
+    <li><a href="#plan">Plan</a></li>
+    <li><a href="#formules">Formules</a></li>
+    <li><a href="#examen">Examen</a></li>
+  </ul>
+  <div class="exam-badge" id="countdown-badge">📅 26 mai</div>
+</nav>
+
+<div class="hero fade-up">
+  <div class="hero-tag">Méthode 80/20 · 15 examens analysés · 2006–2025</div>
+  <h1>Réussis ton exam<br>de <span class="hl">physique</span><br>en 13 jours</h1>
+  <p class="hero-sub">Analyse complète de tous tes examens passés. Seules les notions qui comptent vraiment — rien de superflu.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">~3</div><div class="hstat-label">thèmes = 80% des pts</div></div>
+    <div class="hstat"><div class="hstat-num">14</div><div class="hstat-label">chapitres du cours</div></div>
+    <div class="hstat"><div class="hstat-num">15+</div><div class="hstat-label">examens analysés</div></div>
+    <div class="hstat"><div class="hstat-num">13j</div><div class="hstat-label">pour tout maîtriser</div></div>
+  </div>
+</div>
+
+<div class="countdown-bar">
+  <div class="citem">
+    <div class="citem-dot red"></div>
+    <div class="citem-text"><strong id="days-phys">—</strong> jours jusqu'à l'examen de physique (26 mai)</div>
+  </div>
+  <div class="citem">
+    <div class="citem-dot blue"></div>
+    <div class="citem-text"><strong id="days-algo">—</strong> jours jusqu'à l'examen d'algo (28 mai)</div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- PRIORITES -->
+<section class="section" id="priorites">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Ce que tu dois réviser (et dans quel ordre)</h2>
+  </div>
+
+  <div class="priority-grid">
+
+    <!-- RED 1 -->
+    <div class="pcard red open" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon">⚡</div>
+          <div>
+            <div class="pcard-title">Circuits AC — Impédance, Phaseurs, Déphasage</div>
+            <div class="pcard-subtitle">Chapitres XIII & XIV · Présent dans 100% des examens</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-red">ABSOLUMENT</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <p>C'est <strong>le thème le plus important du cours</strong>. Il apparaît dans chaque examen depuis 2013, aussi bien en théorie qu'en exercice, souvent pour 30 à 47 points sur 100. En 2025, c'était 47 pts sur les circuits mystère C/L seuls.</p>
+        <ul class="topic-list">
+          <li>Déphasage dans R, C, L en courant alternatif (ICE / ELI)</li>
+          <li>Phaseur : écrire ṽ(t) = v₀ sin(ωt+φ) → ṽ = v₀ e^(jφ)</li>
+          <li>Impédance complexe : Z_R = R, Z_C = 1/(jωC), Z_L = jωL</li>
+          <li>Loi d'Ohm complexe : ṽ = Z × ĩ</li>
+          <li>Représentation de Fresnel (vecteur tournant)</li>
+          <li>Circuit RLC série : Z_tot = R + jωL + 1/(jωC)</li>
+          <li>Puissance en AC : P = V_eff × I_eff × cos(φ)</li>
+          <li>Résonance : fréquence ω₀ = 1/√(LC)</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Conseil :</strong> Mémorise les 3 impédances par cœur. Comprends le déphasage physiquement : dans un condensateur, le courant "précède" la tension de 90°. Dans un inducteur, c'est l'inverse.
+        </div>
+      </div>
+    </div>
+
+    <!-- RED 2 -->
+    <div class="pcard red" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon">🔌</div>
+          <div>
+            <div class="pcard-title">Kirchhoff + Théorème de Thévenin</div>
+            <div class="pcard-subtitle">Chapitres VII & VIII · Gros exercice systématique</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-red">ABSOLUMENT</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <p>La résolution de circuits avec résistances revient à chaque examen, souvent pour un exercice de 25 à 34 points. En 2024, c'était la question la plus longue avec Kirchhoff + Thévenin combinés.</p>
+        <ul class="topic-list">
+          <li>Loi des nœuds : somme des courants entrants = sortants</li>
+          <li>Loi des mailles : somme des variations de potentiel = 0</li>
+          <li>Résistances en série : R_eq = R1 + R2 + ...</li>
+          <li>Résistances en parallèle : 1/R_eq = 1/R1 + 1/R2 + ...</li>
+          <li>Thévenin : V_Th = tension à vide, R_Th = résistance vue des bornes (sources éteintes)</li>
+          <li>Utiliser la symétrie du circuit pour simplifier</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Méthode Thévenin :</strong> (1) On enlève R_charge. (2) On calcule V_Th = tension aux bornes ouvertes. (3) On éteint les sources (piles = fils, sources de courant = coupures). (4) On calcule R_Th. (5) Circuit équivalent = pile V_Th + résistance R_Th en série.
+        </div>
+      </div>
+    </div>
+
+    <!-- RED 3 -->
+    <div class="pcard red" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon">🧲</div>
+          <div>
+            <div class="pcard-title">Magnétisme — Lorentz, Champ B, Faraday-Lenz</div>
+            <div class="pcard-subtitle">Chapitres XI & XII · Théorie + exercice presque chaque année</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-red">ABSOLUMENT</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <p>La force de Lorentz F = qv×B revient dans presque tous les examens (2025, 2022, 2019, 2017, 2016...). Faraday-Lenz est demandé en théorie chaque année depuis 2013. Le mouvement circulaire d'une particule chargée dans B est un classique.</p>
+        <ul class="topic-list">
+          <li>Force de Lorentz : F = q(v × B) → règle de la main droite</li>
+          <li>Force sur un fil parcouru par un courant : F = I(L × B)</li>
+          <li>Champ magnétique d'un fil rectiligne : B = μ₀I / (2πr)</li>
+          <li>Champ d'un solénoïde : B = μ₀nI</li>
+          <li>Loi de Faraday-Lenz : ξ = −dΦ/dt (Φ = flux magnétique)</li>
+          <li>Particule chargée dans B → mouvement circulaire uniforme</li>
+          <li>Transformateur : V₁/V₂ = N₁/N₂</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Examen 2025 Q2 :</strong> Mouvement d'un électron dans un champ B uniforme. Questions classiques : justifier que F⊥v → module de v constant → MCU. Ce type d'exercice revient régulièrement.
+        </div>
+      </div>
+    </div>
+
+    <!-- AMBER 1 -->
+    <div class="pcard amber" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon">⚙️</div>
+          <div>
+            <div class="pcard-title">Énergie, Travail & Forces conservatives</div>
+            <div class="pcard-subtitle">Chapitre III · Questions de définition très fréquentes</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-amber">IMPORTANT</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <p>Ces définitions reviennent en théorie dans presque chaque examen (2024, 2022, 2019, 2017, 2016, 2015, 2014). Ce sont des points faciles si tu connais bien les définitions par cœur.</p>
+        <ul class="topic-list">
+          <li>Énergie cinétique : Ec = ½mv²</li>
+          <li>Travail d'une force constante : W = F·d·cos(θ)</li>
+          <li>Travail d'une force variable : W = ∫F·dl</li>
+          <li>Théorème de l'énergie cinétique : W_total = ΔEc</li>
+          <li>Force conservative : ∮F·dl = 0 (le travail ne dépend pas du chemin)</li>
+          <li>Exemples conservatives : gravité, force électrique</li>
+          <li>Exemple non conservative : frottement</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- AMBER 2 -->
+    <div class="pcard amber" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon">🔋</div>
+          <div>
+            <div class="pcard-title">Condensateurs & Circuit RC</div>
+            <div class="pcard-subtitle">Chapitre X · Gros exercice en 2022 (49 pts)</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-amber">IMPORTANT</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <p>En 2022, l'exercice sur le circuit RC valait 49 points. En 2015 août, simplification de circuits RC. La constante de temps τ = RC est un concept fondamental.</p>
+        <ul class="topic-list">
+          <li>Capacité : C = Q/V (en Farads)</li>
+          <li>Énergie stockée : U = Q²/(2C) = CV²/2</li>
+          <li>Constante de temps : τ = RC</li>
+          <li>Charge : Q(t) = Q_max · (1 − e^(−t/τ))</li>
+          <li>Décharge : Q(t) = Q₀ · e^(−t/τ)</li>
+          <li>Condensateurs série : 1/C_eq = 1/C1 + 1/C2</li>
+          <li>Condensateurs parallèle : C_eq = C1 + C2</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- AMBER 3 -->
+    <div class="pcard amber" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon">💻</div>
+          <div>
+            <div class="pcard-title">Semiconducteurs, Transistors & Portes logiques</div>
+            <div class="pcard-subtitle">Chapitre VIIIb · Tendance croissante ces 5 dernières années</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-amber">IMPORTANT</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <p>En 2024, 16 points sur diode LED + porte logique NON avec transistor NPN. En 2019, transistor pnp et courbe caractéristique. Ce thème est particulièrement adapté à un cours d'informatique.</p>
+        <ul class="topic-list">
+          <li>Jonction PN : sens passant (anode → cathode) vs bloquant</li>
+          <li>Diode LED : tension seuil ≈ 0.5V (Si), chute de tension = résistance en série</li>
+          <li>Transistor NPN : IB commande IC, gain β = IC/IB</li>
+          <li>Porte logique NON : transistor sature ou bloque selon la base</li>
+          <li>Courbe caractéristique : zone active vs saturation</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GRAY - survoler -->
+    <div class="pcard gray" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon" style="font-size:15px">📖</div>
+          <div>
+            <div class="pcard-title">À survoler rapidement</div>
+            <div class="pcard-subtitle">Cinématique, Transformateurs, Circuit RL/LC — ~5% des points</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-blue">SURVOLER</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <ul class="topic-list">
+          <li><strong>Cinématique (Chap I)</strong> — MRU, MRUA, MCU. Apparaît ~1 examen sur 3, questions courtes. Suffit de savoir calculer position/vitesse/accélération depuis les formules.</li>
+          <li><strong>Transformateur (Chap XII)</strong> — V1/V2 = N1/N2. Question de théorie courte, 2-5 pts. Connaitre juste le principe et pourquoi on transporte l'électricité en haute tension.</li>
+          <li><strong>Circuit RL (Chap XII)</strong> — Constante de temps τ = L/R. Similaire au circuit RC. Connaitre la courbe exponentielle et l'énergie stockée U = LI²/2.</li>
+          <li><strong>Circuit LC oscillateur (Chap XII)</strong> — ω₀ = 1/√(LC). Savoir expliquer l'oscillation énergie E→B→E.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GRAY - ignorer -->
+    <div class="pcard gray" onclick="toggleCard(this)">
+      <div class="pcard-header">
+        <div class="pcard-header-left">
+          <div class="pcard-icon" style="font-size:15px">🗑️</div>
+          <div>
+            <div class="pcard-title">À ignorer si tu manques de temps</div>
+            <div class="pcard-subtitle">Chap II, IV, V, IX — rarissime aux examens</div>
+          </div>
+        </div>
+        <div class="pcard-right">
+          <span class="pill pill-gray">IGNORER</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="ignore-grid">
+          <div class="ignore-item">
+            <div class="ignore-chap">Chap II</div>
+            <div class="ignore-desc">Dynamique Newton — juste savoir que F=ma ne s'applique pas à vitesses relativistes</div>
+          </div>
+          <div class="ignore-item">
+            <div class="ignore-chap">Chap IV</div>
+            <div class="ignore-desc">Loi de Coulomb seule — apparaît surtout comme base du Chap V</div>
+          </div>
+          <div class="ignore-item">
+            <div class="ignore-chap">Chap V</div>
+            <div class="ignore-desc">Calcul champ électrique plan infini — très rarement demandé en exercice autonome</div>
+          </div>
+          <div class="ignore-item">
+            <div class="ignore-chap">Chap IX</div>
+            <div class="ignore-desc">Appareils de mesure — juste savoir : voltmètre = R∞, ampèremètre = R≈0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PLAN -->
+<section class="section" id="plan">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Plan de révision jour par jour</h2>
+  </div>
+
+  <div class="highlight-box green" style="margin-bottom:2rem;font-size:14px">
+    💡 <strong>Principe :</strong> Matinées → algorithmique (besoin de concentration fraîche). Après-midis/soirs → physique. Les 3 premiers thèmes (AC, Kirchhoff, Magnétisme) sont bouclés avant le 20 mai.
+  </div>
+
+  <div class="plan-grid">
+    <div class="day-card p1">
+      <div class="day-card-header">
+        <div class="day-date">Mercredi 13 mai</div>
+        <span class="day-tag pill-red pill">J-13</span>
+      </div>
+      <div class="day-title">⚡ Circuits AC — bases</div>
+      <div class="day-desc">Chap XIII : R seul, C seul, L seul en AC. Comprendre le déphasage physiquement. Mémoriser Z_R, Z_C, Z_L.</div>
+    </div>
+    <div class="day-card p1">
+      <div class="day-card-header">
+        <div class="day-date">Jeudi 14 mai</div>
+        <span class="day-tag pill-red pill">J-12</span>
+      </div>
+      <div class="day-title">⚡ Circuits AC — Phaseurs & impédance complexe</div>
+      <div class="day-desc">Chap XIII-XIV : phaseurs, représentation Fresnel, impédance. Faire examen 2017 Q2 (définitions).</div>
+    </div>
+    <div class="day-card p1">
+      <div class="day-card-header">
+        <div class="day-date">Vendredi 15 mai</div>
+        <span class="day-tag pill-red pill">J-11</span>
+      </div>
+      <div class="day-title">⚡ Circuits AC — exercices</div>
+      <div class="day-desc">Refaire examens 2025 Q1, 2022 Q2, 2016 Q2. Circuits mystère + calculs de déphasage.</div>
+    </div>
+    <div class="day-card p1">
+      <div class="day-card-header">
+        <div class="day-date">Samedi 16 mai</div>
+        <span class="day-tag pill-red pill">J-10</span>
+      </div>
+      <div class="day-title">🔌 Kirchhoff + Thévenin</div>
+      <div class="day-desc">Chap VIII complet. Faire l'exercice entier de l'examen 2024 Q2 (34 pts). Comprendre la méthode Thévenin pas à pas.</div>
+    </div>
+    <div class="day-card p1">
+      <div class="day-card-header">
+        <div class="day-date">Dimanche 17 mai</div>
+        <span class="day-tag pill-red pill">J-9</span>
+      </div>
+      <div class="day-title">🧲 Magnétisme — Force de Lorentz</div>
+      <div class="day-desc">Chap XI : F = qv×B, règle de la main droite, MCU d'une particule. Examens 2025 Q2, 2022 Q4.</div>
+    </div>
+    <div class="day-card p1">
+      <div class="day-card-header">
+        <div class="day-date">Lundi 18 mai</div>
+        <span class="day-tag pill-red pill">J-8</span>
+      </div>
+      <div class="day-title">🧲 Faraday-Lenz + Induction</div>
+      <div class="day-desc">Chap XII : ξ = −dΦ/dt, loi de Lenz, transformateurs. Théorie 2024 Q1+Q2. Expliquer les aurores boréales.</div>
+    </div>
+    <div class="day-card p2">
+      <div class="day-card-header">
+        <div class="day-date">Mardi 19 mai</div>
+        <span class="day-tag pill-amber pill">J-7</span>
+      </div>
+      <div class="day-title">⚙️ Énergie + Forces conservatives</div>
+      <div class="day-desc">Chap III : définitions à mémoriser. Examens 2024 Q4, 2022 Q3, 2019 Q4, 2015 Q1. Questions rentables.</div>
+    </div>
+    <div class="day-card p2">
+      <div class="day-card-header">
+        <div class="day-date">Mercredi 20 mai</div>
+        <span class="day-tag pill-amber pill">J-6</span>
+      </div>
+      <div class="day-title">🔋 Condensateurs + Circuit RC</div>
+      <div class="day-desc">Chap X : capacité, τ = RC, charge/décharge. Exercice 2022 Q2 (circuit RC oscillant vs RC).</div>
+    </div>
+    <div class="day-card p2">
+      <div class="day-card-header">
+        <div class="day-date">Jeudi 21 mai</div>
+        <span class="day-tag pill-amber pill">J-5</span>
+      </div>
+      <div class="day-title">💻 Semiconducteurs & Transistors</div>
+      <div class="day-desc">Chap VIIIb : diode LED, transistor NPN, porte logique NON. Examen 2024 Q3, 2019 Q6.</div>
+    </div>
+    <div class="day-card p3">
+      <div class="day-card-header">
+        <div class="day-date">Vendredi 22 mai</div>
+        <span class="day-tag pill-green pill">J-4</span>
+      </div>
+      <div class="day-title">📖 Survol rapide champ E + potentiel</div>
+      <div class="day-desc">Chap V-VI : notions de base uniquement. E en N/C = V/m. Énergie potentielle électrique qEd.</div>
+    </div>
+    <div class="day-card" style="border-left:3px solid var(--accent)">
+      <div class="day-card-header">
+        <div class="day-date">Samedi 23 mai</div>
+        <span class="day-tag pill-blue pill">EXAMEN BLANC</span>
+      </div>
+      <div class="day-title">🎯 Simuler l'examen 2019 complet</div>
+      <div class="day-desc">1h30 théorie + 2h30 exercices en conditions réelles. Corriger avec le corrigé. Identifier les lacunes.</div>
+    </div>
+    <div class="day-card" style="border-left:3px solid var(--accent)">
+      <div class="day-card-header">
+        <div class="day-date">Dimanche 24 mai</div>
+        <span class="day-tag pill-blue pill">EXAMEN BLANC</span>
+      </div>
+      <div class="day-title">🎯 Simuler l'examen 2022 complet</div>
+      <div class="day-desc">Faire l'examen 2022 complet. Comparer aux corrigés. Cibler et combler les dernières lacunes.</div>
+    </div>
+    <div class="day-card p3">
+      <div class="day-card-header">
+        <div class="day-date">Lundi 25 mai</div>
+        <span class="day-tag pill-green pill">VEILLE</span>
+      </div>
+      <div class="day-title">📄 Aide-mémoire + Révision légère</div>
+      <div class="day-desc">Prépare ta page A4 recto-verso (autorisée en partie exercices !). Revoir formules clés. Dormir tôt.</div>
+    </div>
+    <div class="day-card exam-day">
+      <div class="day-card-header">
+        <div class="day-date">Mardi 26 mai</div>
+        <span class="day-tag pill-red pill">📝 PHYSIQUE</span>
+      </div>
+      <div class="day-title">🎯 EXAMEN DE PHYSIQUE</div>
+      <div class="day-desc">Partie 1 : Théorie ~1h30 (sans aide-mémoire). Partie 2 : Exercices ~2h15 (avec aide-mémoire).</div>
+    </div>
+    <div class="day-card algo-day">
+      <div class="day-card-header">
+        <div class="day-date">Jeudi 28 mai</div>
+        <span class="day-tag pill-blue pill">🖥️ ALGO</span>
+      </div>
+      <div class="day-title">EXAMEN D'ALGORITHMIQUE</div>
+      <div class="day-desc">27 mai = révision algo uniquement. Tu as géré la physique, focus total sur l'algo.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FORMULES -->
+<section class="section" id="formules">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Formules clés à maîtriser</h2>
+  </div>
+
+  <div class="formula-tabs">
+    <button class="ftab active" onclick="showFormula('ac', this)">⚡ Circuits AC</button>
+    <button class="ftab" onclick="showFormula('circuits', this)">🔌 Circuits DC</button>
+    <button class="ftab" onclick="showFormula('mag', this)">🧲 Magnétisme</button>
+    <button class="ftab" onclick="showFormula('energie', this)">⚙️ Énergie</button>
+    <button class="ftab" onclick="showFormula('condo', this)">🔋 Condensateurs</button>
+    <button class="ftab" onclick="showFormula('semi', this)">💻 Semiconducteurs</button>
+  </div>
+
+  <div id="fp-ac" class="formula-panel active">
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-card-title">Impédances</div>
+        <div class="formula-item"><div class="formula-name">Résistance</div><div class="formula-eq">Z_R = R</div><div class="formula-note">Réel pur, pas de déphasage</div></div>
+        <div class="formula-item"><div class="formula-name">Condensateur</div><div class="formula-eq">Z_C = 1/(jωC) = −j/(ωC)</div><div class="formula-note">Courant en avance de 90° (ICE)</div></div>
+        <div class="formula-item"><div class="formula-name">Inducteur</div><div class="formula-eq">Z_L = jωL</div><div class="formula-note">Tension en avance de 90° (ELI)</div></div>
+        <div class="formula-item"><div class="formula-name">Impédances série</div><div class="formula-eq">Z_eq = Z1 + Z2 + ...</div></div>
+        <div class="formula-item"><div class="formula-name">Impédances parallèle</div><div class="formula-eq">1/Z_eq = 1/Z1 + 1/Z2 + ...</div></div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-card-title">Phaseurs & Puissance</div>
+        <div class="formula-item"><div class="formula-name">Signal réel → phaseur</div><div class="formula-eq">v(t) = v₀sin(ωt+φ) → ṽ = v₀e^(jφ)</div></div>
+        <div class="formula-item"><div class="formula-name">Loi d'Ohm complexe</div><div class="formula-eq">ṽ = Z · ĩ</div></div>
+        <div class="formula-item"><div class="formula-name">Valeur efficace</div><div class="formula-eq">V_eff = V₀/√2</div></div>
+        <div class="formula-item"><div class="formula-name">Puissance moyenne</div><div class="formula-eq">P = V_eff · I_eff · cos(φ)</div></div>
+        <div class="formula-item"><div class="formula-name">Résonance RLC</div><div class="formula-eq">ω₀ = 1/√(LC)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fp-circuits" class="formula-panel">
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-card-title">Kirchhoff</div>
+        <div class="formula-item"><div class="formula-name">Loi des nœuds</div><div class="formula-eq">Σ I_entrants = Σ I_sortants</div><div class="formula-note">Conservation des charges</div></div>
+        <div class="formula-item"><div class="formula-name">Loi des mailles</div><div class="formula-eq">Σ ΔV = 0</div><div class="formula-note">En parcourant une maille fermée</div></div>
+        <div class="formula-item"><div class="formula-name">Loi d'Ohm</div><div class="formula-eq">V = R · I</div></div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-card-title">Thévenin & Puissance</div>
+        <div class="formula-item"><div class="formula-name">V_Th</div><div class="formula-eq">Tension aux bornes à vide</div></div>
+        <div class="formula-item"><div class="formula-name">R_Th</div><div class="formula-eq">Sources éteintes, R vue des bornes</div></div>
+        <div class="formula-item"><div class="formula-name">Puissance Joule</div><div class="formula-eq">P = R·I² = V²/R = V·I</div></div>
+        <div class="formula-item"><div class="formula-name">Puissance max vers charge</div><div class="formula-eq">P_max si R_charge = R_Th</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fp-mag" class="formula-panel">
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-card-title">Forces magnétiques</div>
+        <div class="formula-item"><div class="formula-name">Force de Lorentz</div><div class="formula-eq">F = q(v × B)</div><div class="formula-note">Règle de la main droite</div></div>
+        <div class="formula-item"><div class="formula-name">Force sur un fil</div><div class="formula-eq">F = I(L × B)</div></div>
+        <div class="formula-item"><div class="formula-name">Rayon MCU particule</div><div class="formula-eq">r = mv/(|q|B)</div></div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-card-title">Champs & Induction</div>
+        <div class="formula-item"><div class="formula-name">Champ fil rectiligne</div><div class="formula-eq">B = μ₀I/(2πr)</div></div>
+        <div class="formula-item"><div class="formula-name">Champ solénoïde</div><div class="formula-eq">B = μ₀nI</div></div>
+        <div class="formula-item"><div class="formula-name">Loi de Faraday-Lenz</div><div class="formula-eq">ξ = −dΦ/dt, Φ = B·A·cos(θ)</div></div>
+        <div class="formula-item"><div class="formula-name">Transformateur</div><div class="formula-eq">V₁/V₂ = N₁/N₂</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fp-energie" class="formula-panel">
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-card-title">Énergie mécanique</div>
+        <div class="formula-item"><div class="formula-name">Énergie cinétique</div><div class="formula-eq">Ec = ½mv²</div></div>
+        <div class="formula-item"><div class="formula-name">Travail (force constante)</div><div class="formula-eq">W = F·d·cos(θ)</div></div>
+        <div class="formula-item"><div class="formula-name">Travail (force variable)</div><div class="formula-eq">W = ∫F·dl</div></div>
+        <div class="formula-item"><div class="formula-name">Théorème Ec</div><div class="formula-eq">W_total = ΔEc = Ec_f − Ec_i</div></div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-card-title">Énergie potentielle</div>
+        <div class="formula-item"><div class="formula-name">Force conservative</div><div class="formula-eq">∮F·dl = 0</div><div class="formula-note">Travail indépendant du chemin</div></div>
+        <div class="formula-item"><div class="formula-name">Énergie pot. gravitationnelle</div><div class="formula-eq">U = mgh</div></div>
+        <div class="formula-item"><div class="formula-name">Énergie pot. électrique</div><div class="formula-eq">U = qEd (entre 2 plaques)</div></div>
+        <div class="formula-item"><div class="formula-name">Conservation (conservatif)</div><div class="formula-eq">Ec + U = constante</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fp-condo" class="formula-panel">
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-card-title">Condensateur</div>
+        <div class="formula-item"><div class="formula-name">Capacité</div><div class="formula-eq">C = Q/V (en Farads)</div></div>
+        <div class="formula-item"><div class="formula-name">Énergie stockée</div><div class="formula-eq">U = Q²/(2C) = CV²/2</div></div>
+        <div class="formula-item"><div class="formula-name">Série</div><div class="formula-eq">1/C_eq = 1/C1 + 1/C2</div></div>
+        <div class="formula-item"><div class="formula-name">Parallèle</div><div class="formula-eq">C_eq = C1 + C2</div></div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-card-title">Circuit RC</div>
+        <div class="formula-item"><div class="formula-name">Constante de temps</div><div class="formula-eq">τ = RC</div></div>
+        <div class="formula-item"><div class="formula-name">Charge</div><div class="formula-eq">Q(t) = Q_max(1 − e^(−t/τ))</div></div>
+        <div class="formula-item"><div class="formula-name">Décharge</div><div class="formula-eq">Q(t) = Q₀ · e^(−t/τ)</div></div>
+        <div class="formula-item"><div class="formula-name">Inducteur (RL)</div><div class="formula-eq">τ = L/R, U = LI²/2</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fp-semi" class="formula-panel">
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-card-title">Diode & LED</div>
+        <div class="formula-item"><div class="formula-name">Sens passant</div><div class="formula-eq">Anode (+) → Cathode (−)</div></div>
+        <div class="formula-item"><div class="formula-name">Tension seuil Si</div><div class="formula-eq">V_seuil ≈ 0.5 V (LED)</div></div>
+        <div class="formula-item"><div class="formula-name">Résistance série LED</div><div class="formula-eq">R = (V_alim − V_LED) / I_LED</div></div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-card-title">Transistor NPN</div>
+        <div class="formula-item"><div class="formula-name">Gain en courant</div><div class="formula-eq">β = I_C / I_B</div></div>
+        <div class="formula-item"><div class="formula-name">Porte NON (inverseur)</div><div class="formula-eq">V_in=1 → transistor saturé → V_out=0</div></div>
+        <div class="formula-item"><div class="formula-name">Porte NON (suite)</div><div class="formula-eq">V_in=0 → transistor bloqué → V_out=1</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXAMEN -->
+<section class="section" id="examen">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Structure de l'examen & Stratégie</h2>
+  </div>
+
+  <div class="exam-grid">
+    <div class="exam-card">
+      <div class="exam-card-title">📝 Partie 1 — Théorie</div>
+      <div class="exam-row"><span class="exam-row-label">Durée</span><span class="exam-row-value">~1h à 1h30</span></div>
+      <div class="exam-row"><span class="exam-row-label">Points</span><span class="exam-row-value">~32 à 49 pts</span></div>
+      <div class="exam-row"><span class="exam-row-label">Aide-mémoire</span><span class="exam-row-value">❌ Interdit</span></div>
+      <div class="exam-row"><span class="exam-row-label">Types de questions</span><span class="exam-row-value">Définitions, énoncés, démonstrations</span></div>
+      <div class="highlight-box" style="margin-top:.75rem">
+        Commence par les définitions simples (2 pts chacune). Laisse les démonstrations pour la fin. Si tu bloques, passe à la suite.
+      </div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-title">🧮 Partie 2 — Exercices</div>
+      <div class="exam-row"><span class="exam-row-label">Durée</span><span class="exam-row-value">~2h15 à 2h30</span></div>
+      <div class="exam-row"><span class="exam-row-label">Points</span><span class="exam-row-value">~66 à 92 pts</span></div>
+      <div class="exam-row"><span class="exam-row-label">Aide-mémoire</span><span class="exam-row-value">✅ 1 page A4 recto-verso</span></div>
+      <div class="exam-row"><span class="exam-row-label">Types de questions</span><span class="exam-row-value">Circuits AC, Kirchhoff, particule dans B</span></div>
+      <div class="highlight-box amber" style="margin-top:.75rem">
+        Lis toutes les questions en 5 min. Commence par celle que tu maîtrises le mieux. Toujours indiquer les unités.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:3rem">
+    <h2 class="section-title" style="font-size:1.3rem">Questions de théorie qui reviennent dans CHAQUE examen</h2>
+  </div>
+  <div class="rq-list">
+    <div class="rq-item">
+      <div class="rq-pct">100%</div>
+      <div class="rq-text">Définir l'impédance complexe Z d'un circuit (formule + unités)</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:100%"></div></div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-pct">100%</div>
+      <div class="rq-text">Énoncer la loi de Faraday-Lenz : ξ = −dΦ/dt</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:100%"></div></div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-pct">90%</div>
+      <div class="rq-text">Définir l'énergie cinétique et énoncer le théorème de l'énergie cinétique</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:90%"></div></div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-pct">90%</div>
+      <div class="rq-text">Définir le phaseur d'un courant/tension alternatif</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:90%"></div></div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-pct">85%</div>
+      <div class="rq-text">Force de Lorentz : écrire F = qv×B, décrire une propriété (F⊥v → travail nul)</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:85%"></div></div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-pct">70%</div>
+      <div class="rq-text">Définir une force conservative (intégrale de contour nulle), donner un exemple et un contre-exemple</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:70%"></div></div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-pct">65%</div>
+      <div class="rq-text">Transformateur : dessiner, écrire V1/V2 = N1/N2, expliquer pourquoi transport en haute tension</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:65%"></div></div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-pct">65%</div>
+      <div class="rq-text">Définir le travail d'une force (constante et variable)</div>
+      <div class="rq-bar-wrap"><div class="rq-bar" style="width:65%"></div></div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:3rem">
+    <h2 class="section-title" style="font-size:1.3rem">5 conseils stratégiques le jour J</h2>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <div class="tip-title">Commence par les points faciles</div>
+      <div class="tip-desc">En théorie, les questions à 2 pts (définitions) sont souvent les plus simples. Fais-les en premier pour scorer rapidement.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <div class="tip-title">Toujours indiquer les unités</div>
+      <div class="tip-desc">Le prof retire des points systématiquement pour les unités manquantes. Écris l'unité après chaque résultat numérique.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <div class="tip-title">Justifie tout</div>
+      <div class="tip-desc">L'examen demande systématiquement de justifier. Même une réponse juste sans justification peut perdre des points.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <div class="tip-title">Lis tout en exercices</div>
+      <div class="tip-desc">Prends 5 min pour lire toutes les questions. Certaines sous-questions sont indépendantes des précédentes.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <div class="tip-title">Ton aide-mémoire = outil clé</div>
+      <div class="tip-desc">1 page A4 recto-verso, autorisée pour la partie exercices. Prépare-la avec toutes les formules AC, Kirchhoff, et Lorentz.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Physique BA1 Informatique · Guide 80/20 basé sur l'analyse de 15+ examens (2006–2025) · Bonne chance ! 🎯
+</footer>
+
+<script>
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+function showFormula(name, btn) {
+  document.querySelectorAll('.formula-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  document.getElementById('fp-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Countdown
+function updateCountdown() {
+  const now = new Date();
+  const phys = new Date('2026-05-26');
+  const algo = new Date('2026-05-28');
+  const diffPhys = Math.ceil((phys - now) / 86400000);
+  const diffAlgo = Math.ceil((algo - now) / 86400000);
+  const dp = document.getElementById('days-phys');
+  const da = document.getElementById('days-algo');
+  if (dp) dp.textContent = diffPhys > 0 ? diffPhys : 0;
+  if (da) da.textContent = diffAlgo > 0 ? diffAlgo : 0;
+}
+updateCountdown();
+</script>
+</body>
+</html>
